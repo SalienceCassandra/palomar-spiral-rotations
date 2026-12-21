@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Exactly 42 fixed probes distinguish 360 rotations
+  description: On a cycle of length 360, a position is lit when at least one of 20, 24, 36 and
+    45 divides its index. A probe reads the bit at its index plus an unknown rotation. One fixed
+    set of 42 probes distinguishes every pair of rotations. No set of 41 probes can do so. The
+    lower bound forces at least 14 probes in each residue class modulo three.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 94B25
+  - 05C69
+
+sources:
+- title: Forty-two fixed probes are necessary and sufficient
+  authors:
+  - Cassandra Gustafson
+  type: private research note
+  location: ElasticSpiral02/Uniform42.md, upper and lower bounds, and Elastic_Spiral_02.pdf,
+    p. 5, 19 December 2026
+  relationship: formalizes
+  note: A finite identification problem suggested by the periodic crossing sites. This entry
+    starts with the explicit 360-position pattern.
+- title: Witness sets
+  authors:
+  - Gérard Cohen
+  - Hugues Randriam
+  - Gilles Zémor
+  type: preprint
+  location: arXiv:0902.0583 (2009), §§1–2
+  relationship: background
+  note: The distinction between distinguishing a single word and separating every pair by a
+    common coordinate set.
+  id: https://arxiv.org/abs/0902.0583
+
+related_formalizations:
+- id: https://github.com/SalienceCassandra/elastic-spiral
+  relationship: adapts
+  note: Adapted from ElasticSpiral02/Uniform42.lean, SixStates.lean, ProbeClasses.lean and Count42.lean.
+    The Boolean pattern from Charts and Signed is explicit. The proof compares bits directly
+    and omits an intermediate translation to real coordinates. The earlier project is private.
+    This edition contains the proofs in full.
+
+status:
+  scope: The shifts are integers from 0 through 359. Probe indices can be any natural numbers.
+    This concerns exact noiseless bits, a fixed set chosen in advance and pairwise separation.
+    Nonempty signatures are not required. Adaptive search and continuous shifts are outside
+    this theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ElasticSpiral.Uniform.minimum
+    file: Solution.lean
+    sorry_count: 0
+
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI Codex
+    framework: ChatGPT and Codex
+    tool_setup: Mathematical development, Lean 4.19.0, Mathlib, computational examples and exposition.
+    prompting_notes: Follow the natural-language questions about reconstruction and establish
+      the limits of the observations.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1, Lake, Mathlib, Python, theorem comparison, source checks and editing.
+    prompting_notes: Prepare the original claims as independently readable Palomar projects
+      and verify the ports.
+  notes: Cassandra Gustafson directed the inquiry through natural language. AI systems developed
+    the mathematical arguments, formal statements, Lean proofs, computational checks and exposition.
+    Earlier records do not identify every model revision.
+
+fidelity:
+  divergences: Adapted from ElasticSpiral02/Uniform42.lean, SixStates.lean, ProbeClasses.lean
+    and Count42.lean. The Boolean pattern from Charts and Signed is explicit. The proof compares
+    bits directly and omits an intermediate translation to real coordinates. No known change
+    to the selected mathematical claims. The shifts are integers from 0 through 359. Probe indices
+    can be any natural numbers. This concerns exact noiseless bits, a fixed set chosen in advance
+    and pairwise separation. Nonempty signatures are not required. Adaptive search and continuous
+    shifts are outside this theorem.
+
+review:
+  status: unchecked
+  notes: No independent human peer review. Development checks included a local build, axiom
+    audit and comparison of exported declarations. These are local checks on the prepared sources.
+
+alignment:
+  namespace: ElasticSpiral.Uniform
+  statements:
+  - source: Forty-two fixed probes are necessary and sufficient, ElasticSpiral02/Uniform42.md,
+      upper and lower bounds, and Elastic_Spiral_02.pdf, p. 5, 19 December 2026
+    lean: ElasticSpiral.Uniform.minimum
+    module: Solution
+    status: proved
+    note: Proves that 42 is the least cardinality of a fixed separating set.
+
+acknowledgements: Lean, Lake, Mathlib, Comparator, con-ron, NanoDa and Palomar contributors.
